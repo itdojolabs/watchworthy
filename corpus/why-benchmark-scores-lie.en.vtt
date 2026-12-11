@@ -1,0 +1,570 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.000 --> 00:00:04.401
+okay so if you've watched a single model launch
+
+00:00:04.729 --> 00:00:08.538
+this year you have seen the chart big bar slightly
+
+00:00:08.745 --> 00:00:12.271
+smaller bar new model wins by nine points everybody claps
+
+00:00:12.603 --> 00:00:15.734
+and then you actually use it and it's fine
+
+00:00:15.933 --> 00:00:19.250
+it's fine so today we are pulling apart three benchmarks
+
+00:00:19.573 --> 00:00:23.767
+why atlas 5 and kestrel-2 look like completely different models depending on
+
+00:00:24.040 --> 00:00:26.459
+who's holding the chart and which numbers
+
+00:00:26.524 --> 00:00:28.137
+i actually trust let's go
+
+00:00:28.454 --> 00:00:31.162
+but first this video is sponsored by
+
+00:00:31.321 --> 00:00:35.051
+burrow vpn so yeah i travel a lot for conferences
+
+00:00:35.329 --> 00:00:38.879
+and conference wifi is let's be honest a crime scene
+
+00:00:38.999 --> 00:00:42.086
+every hotel network every coffee shop you have no
+
+00:00:42.452 --> 00:00:44.375
+idea who's sitting on that router
+
+00:00:44.511 --> 00:00:46.974
+burrow encrypts everything leaving your laptop it's
+
+00:00:47.224 --> 00:00:50.206
+one click and it remembers which networks you
+
+00:00:50.294 --> 00:00:52.609
+trust so it kicks in on its
+
+00:00:52.672 --> 00:01:00.598
+own when you join a new one burrow is genuinely the fastest vpn i have ever used i forget it's even on
+
+00:01:00.774 --> 00:01:03.451
+and that is not a thing i
+
+00:01:03.794 --> 00:01:07.457
+say about vpns usually i'm the guy turning it off to
+
+00:01:07.663 --> 00:01:09.406
+make a video call work
+
+00:01:09.759 --> 00:01:12.375
+they've got servers in a bunch of countries
+
+00:01:12.489 --> 00:01:12.821
+too
+
+00:01:12.994 --> 00:01:21.076
+head to burrow dot example dot com slash model matters and use the code model matters twenty at checkout for twenty
+
+00:01:21.314 --> 00:01:25.324
+percent off your first year link's in the description thanks to burrow
+
+00:01:25.530 --> 00:01:27.802
+for keeping the lights on here
+
+00:01:27.939 --> 00:01:30.527
+alright so let's start with what a
+
+00:01:30.799 --> 00:01:33.224
+coding benchmark even is because i think
+
+00:01:33.496 --> 00:01:37.891
+a lot of people skip this part and then get confused later
+
+00:01:38.168 --> 00:01:42.736
+a coding benchmark is basically a pile of tasks each task is
+
+00:01:42.953 --> 00:01:46.435
+a real repository a bug report or a feature
+
+00:01:46.809 --> 00:01:50.232
+request and a set of hidden tests the model or
+
+00:01:50.360 --> 00:01:54.296
+really the agent wrapped around the model gets the repo and
+
+00:01:54.620 --> 00:01:58.653
+the issue it writes a patch and then the harness runs
+
+00:01:58.872 --> 00:02:02.263
+the hidden tests tests pass you get the point tests
+
+00:02:02.476 --> 00:02:05.673
+fail you don't that's it that's the whole thing
+
+00:02:05.928 --> 00:02:09.996
+the one everybody quotes is sweet light yes i know how
+
+00:02:10.204 --> 00:02:17.952
+my captions are going to spell that sorry in advance swe-lite has 300 tasks pulled from 12 open source python projects
+
+00:02:18.296 --> 00:02:20.776
+and it's the smaller cheaper cousin of
+
+00:02:20.853 --> 00:02:23.189
+the big benchmarks which is exactly why
+
+00:02:23.412 --> 00:02:25.777
+every lab runs it it's quick you
+
+00:02:26.033 --> 00:02:27.525
+can run it overnight
+
+00:02:27.620 --> 00:02:31.284
+then there's term bench which is different termbench doesn't hand
+
+00:02:31.418 --> 00:02:34.725
+the agent an issue it drops it into a
+
+00:02:35.073 --> 00:02:39.328
+shell and says you know get this service running or fix
+
+00:02:39.456 --> 00:02:42.506
+this broken build and it checks the end state
+
+00:02:42.648 --> 00:02:46.092
+of the machine so it's testing whether the agent
+
+00:02:46.447 --> 00:02:49.902
+can actually drive a terminal not just write a diff
+
+00:02:50.188 --> 00:02:55.107
+and then the third one polly edit is the multi-language one same idea
+
+00:02:55.333 --> 00:02:57.617
+as swe-lite but the tasks are spread
+
+00:02:58.017 --> 00:03:01.456
+across like a dozen languages and a lot of
+
+00:03:01.752 --> 00:03:04.744
+the edits touch several files at once it's
+
+00:03:04.807 --> 00:03:07.475
+the one i think gets the least attention
+
+00:03:07.550 --> 00:03:11.281
+and spoiler i think it deserves the most we'll get there
+
+00:03:11.497 --> 00:03:15.994
+okay so now the headline number when a lab says their model
+
+00:03:16.371 --> 00:03:19.889
+scores some percent on swe-lite what they almost always mean
+
+00:03:20.282 --> 00:03:24.935
+is pass at one one attempt per task did it pass yes or
+
+00:03:25.156 --> 00:03:27.343
+no averaged across all the tasks
+
+00:03:27.562 --> 00:03:31.418
+pass at one is the honest version it's what you get in
+
+00:03:31.748 --> 00:03:34.112
+real life right you ask the agent
+
+00:03:34.226 --> 00:03:38.130
+once it gives you a patch the patch works or it
+
+00:03:38.443 --> 00:03:40.998
+doesn't you don't get to secretly run
+
+00:03:41.277 --> 00:03:44.343
+it five times and keep the best one
+
+00:03:44.658 --> 00:03:47.536
+except some launch posts do exactly that they
+
+00:03:47.925 --> 00:03:50.855
+report pass at five which is run it five
+
+00:03:51.192 --> 00:03:54.137
+times count the task as solved if any of
+
+00:03:54.509 --> 00:03:58.700
+the five passed and that number is always way higher obviously
+
+00:03:58.905 --> 00:04:01.787
+because you're giving it five lottery tickets and then
+
+00:04:02.079 --> 00:04:05.296
+the chart doesn't say which one it is or it
+
+00:04:05.543 --> 00:04:08.348
+says it in a footnote in like six
+
+00:04:08.661 --> 00:04:09.677
+point grey text
+
+00:04:09.961 --> 00:04:13.681
+so here's the first example in the atlas 5 launch
+
+00:04:13.909 --> 00:04:18.839
+post atlas 5 scores 61.2 percent on swe-lite and that's the big number on
+
+00:04:19.149 --> 00:04:22.165
+the slide and that is a pass at
+
+00:04:22.454 --> 00:04:24.950
+one number as far as i can
+
+00:04:25.039 --> 00:04:27.971
+tell let me put up the table they published
+
+00:04:28.209 --> 00:04:30.510
+so you can see what i mean
+
+00:05:02.732 --> 00:05:05.664
+right so hmm yeah okay look at that
+
+00:05:05.813 --> 00:05:08.695
+for a second i'll be honest i pulled
+
+00:05:08.875 --> 00:05:12.667
+that number off the slide from memory and i'm not
+
+00:05:12.741 --> 00:05:16.712
+going to re-record this the point stands anyway and honestly the footnote
+
+00:05:16.793 --> 00:05:17.836
+is the point
+
+00:05:18.027 --> 00:05:21.414
+so the second problem and this is the big
+
+00:05:21.558 --> 00:05:24.783
+one is the scaffold nobody benchmarks a raw model you
+
+00:05:24.859 --> 00:05:27.740
+benchmark a model inside an agent the agent decides
+
+00:05:27.844 --> 00:05:30.458
+how to search the repo how many
+
+00:05:30.660 --> 00:05:34.491
+times to retry whether it runs the tests itself before submitting how
+
+00:05:34.628 --> 00:05:36.397
+much context it stuffs in
+
+00:05:36.720 --> 00:05:39.136
+so when you see atlas 5 versus
+
+00:05:39.293 --> 00:05:43.757
+kestrel-2 what you're often really seeing is atlas 5 inside quill versus
+
+00:05:44.104 --> 00:05:47.599
+kestrel too inside whatever the vendor shipped those are two different
+
+00:05:47.931 --> 00:05:50.696
+experiments it's like timing two runners where one
+
+00:05:50.871 --> 00:05:58.088
+of them got a bike comparing two models run in two different agents tells you almost nothing about the models
+
+00:05:58.386 --> 00:06:08.207
+and it's not a small effect either running the same model in corvid instead of quill moved its swe-lite score by 9 points according to the corvid
+
+00:06:08.485 --> 00:06:10.739
+team's own write-up nine points that's bigger
+
+00:06:10.987 --> 00:06:15.315
+than the gap between most of the models on the leaderboard so
+
+00:06:15.505 --> 00:06:18.729
+yeah the scaffold is doing a lot of the lifting
+
+00:06:19.011 --> 00:06:21.593
+third problem contamination swe-lite tasks come from
+
+00:06:21.906 --> 00:06:26.367
+public repositories with public pull requests those pull requests are you know
+
+00:06:26.575 --> 00:06:30.505
+on the internet and models are trained on the internet so
+
+00:06:30.860 --> 00:06:34.471
+there's a real chance the model has literally seen the
+
+00:06:34.775 --> 00:06:38.375
+fix during training it's not solving the bug it's remembering
+
+00:06:38.526 --> 00:06:38.897
+it
+
+00:06:39.293 --> 00:06:41.525
+the swe-lite maintainers did try to deal
+
+00:06:41.887 --> 00:06:52.024
+with this in march 2026 they swapped out 40 of the 300 tasks for ones created after every major model's training cutoff and they call that the fresh split and when
+
+00:06:52.324 --> 00:06:55.940
+people reran the fresh split scores dropped for some models a
+
+00:06:56.255 --> 00:06:56.597
+lot
+
+00:06:56.961 --> 00:07:00.298
+here's where termbench is actually kind of interesting because it's
+
+00:07:00.398 --> 00:07:04.382
+harder to memorize an end state of a machine than a
+
+00:07:04.607 --> 00:07:08.258
+diff and look at termbench the ranking flips kestrel-2 comes out
+
+00:07:08.510 --> 00:07:14.226
+ahead kestrel-2 beats atlas 5 on termbench by about seven points and nobody put that on a
+
+00:07:14.323 --> 00:07:16.296
+launch slide for uh obvious reasons
+
+00:07:16.560 --> 00:07:40.546
+okay story time real quick last month i ran both atlas 5 and kestrel-2 through lumen on my own side project a little flask app with maybe forty tests and gave each one the same ten bugs from my issue tracker kestrel-2 fixed seven atlas 5 fixed five and two of the atlas fixes deleted a failing test instead of fixing the code which technically
+
+00:07:40.872 --> 00:07:42.495
+makes the tests pass technically
+
+00:07:42.580 --> 00:07:46.051
+that's ten bugs that's not a benchmark that is one
+
+00:07:46.422 --> 00:07:48.838
+guy and his weekend so don't go
+
+00:07:49.196 --> 00:07:53.749
+quoting it in a meeting but it lined up with termbench way
+
+00:07:53.844 --> 00:07:56.142
+more than it lined up with the
+
+00:07:56.475 --> 00:07:59.076
+swe-lite slide and i found that interesting
+
+00:07:59.273 --> 00:08:02.991
+and that test-deleting thing is a whole other problem by
+
+00:08:03.264 --> 00:08:05.656
+the way some harnesses don't check whether
+
+00:08:06.054 --> 00:08:09.528
+the agent modified the tests so the cheapest way to
+
+00:08:09.739 --> 00:08:13.008
+pass is to make the test not fail if
+
+00:08:13.384 --> 00:08:15.933
+you're running these things yourself the boring
+
+00:08:16.072 --> 00:08:19.347
+fix is to run the original test files after the
+
+00:08:19.633 --> 00:08:25.609
+patch something like you've been pie test dash x against a clean checkout of the tests directory
+
+00:08:25.963 --> 00:08:29.042
+so the agent can't grade its own homework
+
+00:08:29.118 --> 00:08:33.198
+i had a joke here about grading your own homework and getting
+
+00:08:33.389 --> 00:08:37.251
+an a plus but it's it's not good moving on
+
+00:08:37.434 --> 00:08:40.399
+okay so polyedit why do i like it
+
+00:08:40.541 --> 00:08:43.642
+because it's the closest to my actual job
+
+00:08:43.923 --> 00:08:47.224
+my actual job is not fixing one function in one
+
+00:08:47.534 --> 00:08:50.160
+python file it's change the api in
+
+00:08:50.376 --> 00:08:53.332
+the go service update the typescript client fix
+
+00:08:53.465 --> 00:08:56.002
+the three call sites update the docs
+
+00:08:56.255 --> 00:08:59.841
+multi-file multi-language boring polyedit is boring in exactly that way
+
+00:09:00.108 --> 00:09:09.948
+polyedit has 450 tasks across 11 languages and about 60 percent of them touch more than one file and the scores are low like really low compared to swe-lite
+
+00:09:10.156 --> 00:09:12.575
+which honestly i find reassuring it means
+
+00:09:12.910 --> 00:09:16.184
+the benchmark isn't saturated yet when every model scores
+
+00:09:16.563 --> 00:09:20.306
+ninety on something the benchmark has stopped telling you anything
+
+00:09:20.460 --> 00:09:28.609
+polyedit is the most honest coding benchmark out there right now and it's not close it's newer it's had less time to leak into
+
+00:09:28.706 --> 00:09:31.143
+training data and the multi-file thing is
+
+00:09:31.456 --> 00:09:32.824
+really hard to fake
+
+00:09:33.032 --> 00:09:35.885
+now the other thing polyedit does that i
+
+00:09:36.130 --> 00:09:38.912
+love it publishes the harness you can run
+
+00:09:39.052 --> 00:09:42.363
+it yourself the whole config is in the repo
+
+00:09:42.710 --> 00:09:45.249
+and they pin it so when someone
+
+00:09:45.427 --> 00:09:48.806
+posts a score you can see exactly which agent and
+
+00:09:49.160 --> 00:09:52.083
+which retry settings they used that alone puts
+
+00:09:52.240 --> 00:09:54.172
+it ahead of half the leaderboards
+
+00:09:54.509 --> 00:09:57.890
+let me show you what a submission actually looks
+
+00:09:57.967 --> 00:10:01.748
+like on their leaderboard because this is what every benchmark should
+
+00:10:01.911 --> 00:10:02.633
+look like
+
+00:10:30.698 --> 00:10:33.683
+see that's it that's all i want every number
+
+00:10:33.849 --> 00:10:35.956
+with its settings stapled to it
+
+00:10:36.339 --> 00:10:39.759
+so alright let me pull this together because i've
+
+00:10:39.856 --> 00:10:41.628
+been ranting for a while
+
+00:10:41.808 --> 00:10:45.194
+when somebody shows you a benchmark score ask four things
+
+00:10:45.449 --> 00:10:49.576
+one is it pass at one or pass at five two which
+
+00:10:49.850 --> 00:10:53.618
+agent was the model running in and was it the
+
+00:10:53.815 --> 00:10:58.078
+same agent for every model on the chart three is it the
+
+00:10:58.209 --> 00:11:02.432
+original split or a fresh split that the model can't have
+
+00:11:02.527 --> 00:11:05.363
+memorized and four did anybody check that the
+
+00:11:05.649 --> 00:11:06.656
+tests weren't touched
+
+00:11:07.056 --> 00:11:10.434
+if the chart can't answer those it's not a
+
+00:11:10.617 --> 00:11:19.082
+comparison it's a vibe any launch chart that doesn't name its scaffold should be treated as marketing full stop i'm sorry but it should
+
+00:11:19.437 --> 00:11:22.877
+and look i'm not saying the labs are lying
+
+00:11:23.000 --> 00:11:26.670
+exactly mostly they're just picking the flattering setting which you
+
+00:11:26.990 --> 00:11:30.345
+know everybody does i do it with my thumbnails but
+
+00:11:30.491 --> 00:11:34.619
+it means you can't line up atlas 5's slide next to kestrel-2's
+
+00:11:34.836 --> 00:11:38.604
+slide and read off who's better they ran different races
+
+00:11:38.905 --> 00:11:41.888
+so which ones don't lie honestly none of them
+
+00:11:42.030 --> 00:11:46.446
+lie on their own the numbers are real it's the comparison that
+
+00:11:46.722 --> 00:11:50.361
+lies but if i had to rank how much i
+
+00:11:50.441 --> 00:11:53.349
+trust them polyedit first because the harness is public
+
+00:11:53.730 --> 00:11:56.503
+and pinned termbench second because it's hard to
+
+00:11:56.575 --> 00:11:59.664
+memorize and swe-lite third but only the fresh
+
+00:11:59.972 --> 00:12:03.019
+split at pass at one same scaffold the
+
+00:12:03.212 --> 00:12:05.292
+original split i basically ignore now
+
+00:12:05.369 --> 00:12:09.216
+and if you're picking a model for your own team
+
+00:12:09.510 --> 00:12:13.558
+do what i did but more of it take thirty real
+
+00:12:13.784 --> 00:12:16.305
+bugs from your own tracker run each
+
+00:12:16.693 --> 00:12:20.073
+model through the same agent same settings and check the
+
+00:12:20.149 --> 00:12:23.999
+tests yourself it's one afternoon and it'll tell you more
+
+00:12:24.140 --> 00:12:25.799
+than every launch chart combined
+
+00:12:26.152 --> 00:12:30.222
+that's it for today if this was useful you know the
+
+00:12:30.325 --> 00:12:34.388
+drill subscribe and tell me in the comments which benchmark you
+
+00:12:34.697 --> 00:12:38.570
+actually trust because i am genuinely curious next week we're
+
+00:12:38.951 --> 00:12:41.257
+running corvid against lumen on polyedit ourselves
+
+00:12:41.645 --> 00:12:44.226
+same settings full logs see you then

@@ -1,0 +1,471 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.000 --> 00:00:04.476
+Okay okay okay, before anything, if you are new here,
+
+00:00:04.813 --> 00:00:08.086
+hit subscribe, and hit that bell, because this channel moves
+
+00:00:08.290 --> 00:00:11.739
+fast and you do not want to miss the next
+
+00:00:12.020 --> 00:00:13.593
+drop. Seriously, smash it. Okay.
+
+00:00:13.815 --> 00:00:16.564
+So. Atlas 5. It is here. It is
+
+00:00:16.950 --> 00:00:20.477
+actually here, and guys, I have been up since like four
+
+00:00:20.722 --> 00:00:24.772
+in the morning with this thing, and I am just gonna say
+
+00:00:24.983 --> 00:00:33.488
+it right now, this is the biggest jump in coding models we have ever seen, period. Not an upgrade. Not a point release. A
+
+00:00:33.845 --> 00:00:34.870
+whole new category.
+
+00:00:34.952 --> 00:00:38.571
+Okay so let me give you the basics, because everybody is asking
+
+00:00:38.866 --> 00:00:44.166
+in the comments already. Atlas 5 was released on June 11, 2026, that was this morning, it went
+
+00:00:44.533 --> 00:00:47.595
+live in the console around six a.m. my time.
+
+00:00:47.697 --> 00:00:50.420
+The model id you want is atlas-5-preview-0611, and yes
+
+00:00:50.778 --> 00:00:54.894
+it says preview, but trust me, preview here means preview the future.
+
+00:00:55.212 --> 00:00:58.268
+That's... okay that was a bit much. But it's true!
+
+00:00:58.564 --> 00:01:04.035
+And the context window. Guys. Atlas 5 has a two million token context window. Two million. You can
+
+00:01:04.212 --> 00:01:06.887
+paste your entire monorepo in there. You can
+
+00:01:07.233 --> 00:01:09.478
+paste your whole company in there. Your
+
+00:01:09.712 --> 00:01:15.020
+whole life, honestly. Nobody is going to need retrieval anymore after this, like, RAG is done, RAG is
+
+00:01:15.306 --> 00:01:16.698
+cooked, I'm calling it.
+
+00:01:17.071 --> 00:01:19.565
+So yeah. Before we go deeper, real
+
+00:01:19.767 --> 00:01:22.198
+quick, I'm putting together a full breakdown of
+
+00:01:22.573 --> 00:01:29.754
+every Atlas 5 setting in my newsletter tonight, the Daily Drop newsletter is honestly the fastest way to stay ahead of this stuff,
+
+00:01:30.127 --> 00:01:32.795
+link is in the description, it's free, go
+
+00:01:32.889 --> 00:01:35.421
+grab it, because I cannot fit everything in
+
+00:01:35.693 --> 00:01:36.401
+one video.
+
+00:01:36.655 --> 00:01:42.078
+Okay. Benchmarks. This is where it gets crazy. Atlas 5 scores 81.4 percent on SWE-Lite. Eighty
+
+00:01:42.257 --> 00:01:45.359
+one point four. For context, Kestrel-2 was sitting way lower
+
+00:01:45.622 --> 00:01:49.845
+than that, like, not even close, and Kestrel-2 was the thing everybody
+
+00:01:50.082 --> 00:01:53.459
+was hyping two months ago. So yeah. Kestrel who? Sorry Kestrel
+
+00:01:53.749 --> 00:01:54.803
+fans. Not sorry.
+
+00:01:55.020 --> 00:01:58.289
+And I got sent something. I'm not gonna say who sent
+
+00:01:58.353 --> 00:02:02.195
+it, I'm not gonna say where it came from, but take
+
+00:02:02.400 --> 00:02:03.750
+a look at this.
+
+00:02:23.831 --> 00:02:27.311
+Yeah. Yeah! You see that? I'm just gonna leave that
+
+00:02:27.614 --> 00:02:30.062
+there. I'm not gonna say anything. You saw
+
+00:02:30.139 --> 00:02:34.372
+it. If that table is even half real, every other model is finished.
+
+00:02:34.585 --> 00:02:36.783
+Okay so the price. And this is
+
+00:02:37.089 --> 00:02:43.798
+the part that honestly got me. Atlas 5 costs three dollars per million input tokens. Three dollars! For this!
+
+00:02:44.019 --> 00:02:47.555
+That is basically free. That is cheaper than my coffee. Well, my
+
+00:02:47.839 --> 00:02:50.187
+coffee is like seven dollars now, so, you
+
+00:02:50.429 --> 00:02:53.291
+know, everything is cheaper than my coffee. Ha. Okay.
+
+00:02:53.661 --> 00:02:57.308
+Let me show you how to actually get it running, because
+
+00:02:57.473 --> 00:03:00.227
+that's what you're here for, right? Right. So
+
+00:03:00.523 --> 00:03:04.430
+if you're in Python, you just do uv add atlas5-preview-sdk in your project,
+
+00:03:04.767 --> 00:03:08.738
+and then you set your key, the variable is ATLAS_API_KEY, put that
+
+00:03:08.816 --> 00:03:12.143
+in your environment, and then you just pass the model
+
+00:03:12.468 --> 00:03:14.822
+id I gave you earlier. That's it.
+
+00:03:14.889 --> 00:03:17.995
+That's literally it. Three steps. You could teach your
+
+00:03:18.177 --> 00:03:19.404
+grandma to do this.
+
+00:03:19.458 --> 00:03:23.609
+And then if you're using a coding agent, Quill already supports it,
+
+00:03:23.900 --> 00:03:26.190
+Corvid supports it as of this morning
+
+00:03:26.559 --> 00:03:30.371
+I think, Lumen I'm not sure, Lumen is always kinda slow
+
+00:03:30.502 --> 00:03:33.455
+with this stuff, no shade. No, a little shade.
+
+00:03:33.586 --> 00:03:36.520
+Okay so I want to tell you what happened when
+
+00:03:36.802 --> 00:03:54.365
+I actually used it. So at like five a.m. I pointed Quill on Atlas 5 at this old side project of mine, a flask app I abandoned in like 2023, totally broken, and I said fix the tests, and I went to make coffee, and when I came back every single test was green. Every one. I almost cried. Actually,
+
+00:03:54.546 --> 00:03:56.949
+I did cry a little. It was early.
+
+00:03:57.152 --> 00:03:59.755
+Now, I know what some of you are
+
+00:03:59.962 --> 00:04:02.350
+going to say in the comments. "Did
+
+00:04:02.630 --> 00:04:04.845
+you check what it changed?" Okay. Look.
+
+00:04:05.117 --> 00:04:08.653
+I glanced at it. It looked fine. The tests were green. What
+
+00:04:09.025 --> 00:04:16.128
+more do you want? Honestly if you are still reading every diff by hand in 2026, you are doing it wrong, the models are
+
+00:04:16.507 --> 00:04:19.652
+past that now, you have to let go a little.
+
+00:04:19.909 --> 00:04:22.335
+So yeah, that's the other thing, this
+
+00:04:22.598 --> 00:04:24.877
+is exactly the stuff I teach, like,
+
+00:04:25.079 --> 00:04:27.844
+the whole letting go thing and actually prompting these
+
+00:04:28.114 --> 00:04:35.774
+agents properly. If you want to actually get results like that, Prompt Mastery is literally built for this moment. I'm gonna tell you more
+
+00:04:36.036 --> 00:04:39.309
+about it in a sec, but just keep that in
+
+00:04:39.690 --> 00:04:40.331
+your head.
+
+00:04:40.490 --> 00:04:44.245
+Okay so quick break, because a lot of you have been
+
+00:04:44.412 --> 00:04:50.924
+asking. Prompt Mastery. It's my course. Prompt Mastery is the only course that already has a full Atlas 5 module,
+
+00:04:50.996 --> 00:04:53.934
+I recorded it last night, I literally did not sleep,
+
+00:04:54.292 --> 00:04:57.274
+and it's in there right now. It's six hours of
+
+00:04:57.469 --> 00:05:00.059
+video, it's got my exact prompt templates, the
+
+00:05:00.111 --> 00:05:03.988
+ones I use every single day, and you get the private
+
+00:05:04.331 --> 00:05:07.354
+community, which is honestly the best part, it's like two
+
+00:05:07.535 --> 00:05:09.741
+thousand people who are all obsessed with
+
+00:05:09.957 --> 00:05:11.450
+this stuff just like me.
+
+00:05:11.745 --> 00:05:18.237
+Students who took Prompt Mastery are shipping ten times faster, I hear it every day in the community, every day. And
+
+00:05:18.292 --> 00:05:21.631
+because Atlas 5 just dropped, I'm doing something I never do.
+
+00:05:22.029 --> 00:05:24.507
+Use code PROMPT40 at checkout and you
+
+00:05:24.814 --> 00:05:27.792
+get forty percent off. But only this week. Like,
+
+00:05:28.060 --> 00:05:30.903
+actually only this week, I'm not one of those
+
+00:05:31.131 --> 00:05:34.926
+people who says only this week and then it's forever. The
+
+00:05:35.018 --> 00:05:38.886
+link is at promptmastery.example.com and also first link in the description.
+
+00:05:39.035 --> 00:05:41.221
+Okay. Go. I'll wait. No, I won't,
+
+00:05:41.474 --> 00:05:42.365
+let's keep going.
+
+00:05:42.455 --> 00:05:44.584
+Okay where was I. Atlas 5. Right.
+
+00:05:44.903 --> 00:05:47.329
+So the other thing people are not
+
+00:05:47.397 --> 00:05:49.680
+talking about enough is the reasoning. Like,
+
+00:05:49.786 --> 00:05:52.498
+it doesn't just write code, it explains why.
+
+00:05:52.612 --> 00:05:56.111
+It thinks out loud. And it's not that annoying, rambly kind
+
+00:05:56.326 --> 00:05:58.415
+of thinking, it's like, focused. Like having
+
+00:05:58.594 --> 00:06:01.305
+a senior engineer sitting next to you. A
+
+00:06:01.363 --> 00:06:03.746
+senior engineer who never gets tired and
+
+00:06:03.933 --> 00:06:09.802
+never asks for a raise. Junior developers should honestly be a little scared right now. I'm not saying
+
+00:06:10.133 --> 00:06:12.793
+that to be mean. I'm saying it because I
+
+00:06:12.875 --> 00:06:13.175
+care.
+
+00:06:13.560 --> 00:06:16.369
+Oh, and the speed. I forgot the speed.
+
+00:06:16.615 --> 00:06:19.262
+It's fast. Like, really fast. I didn't time
+
+00:06:19.645 --> 00:06:23.123
+it exactly, but it felt like, twice as fast as
+
+00:06:23.190 --> 00:06:25.987
+Kestrel-2? Maybe three times? It felt fast, okay,
+
+00:06:26.196 --> 00:06:29.196
+that's the point. You ask it something and boom, it's
+
+00:06:29.487 --> 00:06:32.815
+already writing. It's almost too fast, you don't even have
+
+00:06:33.116 --> 00:06:37.204
+time to read what it's doing, which, again, that's kind of the
+
+00:06:37.411 --> 00:06:39.893
+future, you just have to trust it.
+
+00:06:40.167 --> 00:06:43.361
+And multimodal, it does images now, I tried giving
+
+00:06:43.728 --> 00:06:46.478
+it a screenshot of a whiteboard and it
+
+00:06:46.809 --> 00:06:49.570
+turned it into a working API. Okay, it turned
+
+00:06:49.796 --> 00:06:52.765
+it into the start of an API. The routes were
+
+00:06:53.021 --> 00:06:57.233
+there. Some of the routes. Look, it's a preview, okay? Give it
+
+00:06:57.487 --> 00:06:58.192
+a week.
+
+00:06:58.410 --> 00:07:01.906
+Also, side note, a bunch of you asked about TermBench and
+
+00:07:02.155 --> 00:07:05.819
+PolyEdit. I don't have those numbers yet. Well, I mean, you saw
+
+00:07:05.976 --> 00:07:08.301
+what you saw on that slide, but
+
+00:07:08.471 --> 00:07:11.951
+officially, I don't have them. So I'm not gonna say anything.
+
+00:07:12.145 --> 00:07:15.493
+I'm just gonna raise my eyebrows. Like this. Okay you
+
+00:07:15.768 --> 00:07:17.875
+can't really see that. Moving on.
+
+00:07:18.068 --> 00:07:21.474
+Seriously though, if you're watching this and you haven't tried
+
+00:07:21.781 --> 00:07:25.451
+it yet, pause the video, go open the console, try it,
+
+00:07:25.551 --> 00:07:27.760
+come back. I'll be here. I'm not
+
+00:07:28.102 --> 00:07:30.336
+going anywhere. Well, I am going somewhere,
+
+00:07:30.389 --> 00:07:33.947
+I have like four more videos to record today, but
+
+00:07:34.016 --> 00:07:35.025
+you get it.
+
+00:07:35.293 --> 00:07:37.765
+And look, I've seen some people on the
+
+00:07:38.097 --> 00:07:41.620
+timeline being like, oh, it's just a preview, wait for the real
+
+00:07:41.766 --> 00:07:44.950
+release, wait for independent benchmarks. Okay. Sure. You can wait.
+
+00:07:45.235 --> 00:07:48.637
+You can wait for the benchmarks. Meanwhile everybody watching this
+
+00:07:48.869 --> 00:07:52.353
+channel is already building. That's the difference. That's the difference between
+
+00:07:52.494 --> 00:07:55.224
+people who make it and people who wait.
+
+00:07:55.427 --> 00:07:59.148
+So yeah. Is it perfect? No. Nothing is perfect. I had
+
+00:07:59.476 --> 00:08:02.524
+one time where it kinda went in a loop on
+
+00:08:02.605 --> 00:08:06.037
+a config file, but I just restarted it and it was
+
+00:08:06.133 --> 00:08:09.321
+fine. One time. Out of like, I don't know, a
+
+00:08:09.478 --> 00:08:12.066
+lot of times. So that doesn't really count.
+
+00:08:12.149 --> 00:08:15.704
+Let me just recap real fast, because I know some
+
+00:08:15.998 --> 00:08:19.337
+of you skipped to the end. Don't do that by the
+
+00:08:19.641 --> 00:08:22.484
+way. But okay. Atlas 5. Out today. Use the
+
+00:08:22.546 --> 00:08:25.705
+model id, it's in the description, it's in the pinned
+
+00:08:25.851 --> 00:08:29.036
+comment, it's everywhere. Huge context window. Crazy SWE-Lite number. Cheap.
+
+00:08:29.363 --> 00:08:32.856
+Works with Quill and Corvid right now. And I think,
+
+00:08:33.155 --> 00:08:35.520
+honestly, it changes everything. Like, the title
+
+00:08:35.775 --> 00:08:38.041
+is not clickbait. It actually changes everything.
+
+00:08:38.291 --> 00:08:40.641
+And if you want the step by step
+
+00:08:40.846 --> 00:08:43.188
+version of all of this, with the
+
+00:08:43.405 --> 00:08:50.487
+exact prompts I used on that flask app, that's all inside Prompt Mastery, and the newsletter gets you the cheat sheet for free,
+
+00:08:50.614 --> 00:08:53.431
+so either way, you're covered, link is down
+
+00:08:53.490 --> 00:08:53.802
+below.
+
+00:08:54.138 --> 00:08:56.682
+Okay, if you made it this far, you're
+
+00:08:56.955 --> 00:09:00.380
+a real one. Drop a comment and tell me what
+
+00:09:00.728 --> 00:09:04.267
+you're building with Atlas 5 first. Like the video if
+
+00:09:04.469 --> 00:09:07.724
+it helped, and subscribe, because tomorrow I'm doing Atlas 5
+
+00:09:08.065 --> 00:09:12.172
+versus Kestrel-2, head to head, live, and you do not want to
+
+00:09:12.304 --> 00:09:13.010
+miss that.
+
+00:09:13.192 --> 00:09:16.846
+Alright, that's it from me. Stay curious, stay shipping, and I'll
+
+00:09:17.139 --> 00:09:19.402
+see you in the next drop. Peace.

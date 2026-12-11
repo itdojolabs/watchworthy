@@ -1,0 +1,41 @@
+[
+  {
+    "category": "intro",
+    "actionType": "skip",
+    "segment": [
+      1.0,
+      28.454
+    ],
+    "UUID": "0bd60547f01b8f5d0dc741b292002c85387ecd0c463533855ba0e07dfe7fa7ab7",
+    "locked": 0,
+    "votes": 2,
+    "description": "",
+    "videoDuration": 766.405
+  },
+  {
+    "category": "sponsor",
+    "actionType": "skip",
+    "segment": [
+      20.454,
+      87.939
+    ],
+    "UUID": "d165a310cb6f2aaadbe7bdd27e2256ce29d2c561a0af55cb6936abb5739e65257",
+    "locked": 0,
+    "votes": 13,
+    "description": "",
+    "videoDuration": 766.405
+  },
+  {
+    "category": "outro",
+    "actionType": "skip",
+    "segment": [
+      746.152,
+      764.405
+    ],
+    "UUID": "332ea8d94eee314464b373bfd03b29ffd94c6a17ca82865d94d16a0cb80619727",
+    "locked": 0,
+    "votes": 18,
+    "description": "",
+    "videoDuration": 766.405
+  }
+]

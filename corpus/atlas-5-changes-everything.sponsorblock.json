@@ -1,0 +1,54 @@
+[
+  {
+    "category": "interaction",
+    "actionType": "skip",
+    "segment": [
+      1.0,
+      13.815
+    ],
+    "UUID": "937a06a3ba5ff0733c6a04d0e332de5e533d75a71be9c7ec985b0545658895417",
+    "locked": 0,
+    "votes": 30,
+    "description": "",
+    "videoDuration": 561.745
+  },
+  {
+    "category": "selfpromo",
+    "actionType": "skip",
+    "segment": [
+      280.49,
+      342.455
+    ],
+    "UUID": "7cd42901e562843c6cb5f0d71b31e5e08285bd433003b447b735fcb29d9b37fc7",
+    "locked": 0,
+    "votes": 0,
+    "description": "",
+    "videoDuration": 561.745
+  },
+  {
+    "category": "interaction",
+    "actionType": "skip",
+    "segment": [
+      534.138,
+      553.192
+    ],
+    "UUID": "b9d6a021ec80d08fa35a8006cee4179406ecceafbcdd575124a6dfdb916cccd27",
+    "locked": 0,
+    "votes": 35,
+    "description": "",
+    "videoDuration": 561.745
+  },
+  {
+    "category": "outro",
+    "actionType": "skip",
+    "segment": [
+      553.192,
+      559.745
+    ],
+    "UUID": "bdb4ab05247c485c91320a1bd7ae0e73f6715c9bda59a3a1539910c8034b2c987",
+    "locked": 0,
+    "votes": 11,
+    "description": "",
+    "videoDuration": 561.745
+  }
+]

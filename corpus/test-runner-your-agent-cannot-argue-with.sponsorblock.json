@@ -1,0 +1,28 @@
+[
+  {
+    "category": "sponsor",
+    "actionType": "mute",
+    "segment": [
+      254.165,
+      322.383
+    ],
+    "UUID": "f7c9d9851fee840a769b28279fec853e9395a73a1c060f85c55c1404d6a90a737",
+    "locked": 0,
+    "votes": 29,
+    "description": "",
+    "videoDuration": 1122.312
+  },
+  {
+    "category": "outro",
+    "actionType": "skip",
+    "segment": [
+      1089.485,
+      1120.312
+    ],
+    "UUID": "22011ef6df9d7c79ae5930c3970d0bccef6fa9f007405dc44f024f17d722f54d7",
+    "locked": 0,
+    "votes": 6,
+    "description": "",
+    "videoDuration": 1122.312
+  }
+]

@@ -1,0 +1,780 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.000 --> 00:00:04.050
+Okay so. Here's the whole video in
+
+00:00:04.233 --> 00:00:08.575
+one sentence: your coding agent is not allowed to tell you it's
+
+00:00:08.790 --> 00:00:13.984
+done. A test runner tells you it's done. That's it. Everything else
+
+00:00:14.140 --> 00:00:17.676
+in the next eighteen minutes is me wiring that
+
+00:00:18.067 --> 00:00:22.456
+up so it actually holds, in a Python project, with
+
+00:00:22.574 --> 00:00:25.501
+uv and pytest and a couple of
+
+00:00:25.749 --> 00:00:28.514
+git commands that keep the agent honest.
+
+00:00:28.699 --> 00:00:32.320
+And I want to keep this calm, because there's
+
+00:00:32.400 --> 00:00:37.085
+a lot of yelling about agents right now. This isn't a
+
+00:00:37.249 --> 00:00:41.805
+takedown of any of them. Quill, Corvid, Lumen, they all do the
+
+00:00:41.956 --> 00:00:46.368
+same thing when you let them, which is they finish a task
+
+00:00:46.549 --> 00:00:50.928
+and then they write you a little paragraph about how well
+
+00:00:51.227 --> 00:00:59.259
+it went. And that paragraph is, um. That paragraph is the least trustworthy text in your whole terminal. It's written by
+
+00:00:59.446 --> 00:01:02.704
+the same thing that did the work, right?
+
+00:01:02.977 --> 00:01:04.987
+It's grading its own homework.
+
+00:01:05.062 --> 00:01:31.373
+So, quick story, and then we'll get into it. A few weeks back I had Lumen refactor a little slug function for me, and it came back with all tests pass, green checkmark in the message, the works. And there were no tests. Zero. The test file was named wrong, pytest collected nothing, and Lumen read the empty output as a success. I
+
+00:01:31.727 --> 00:01:34.612
+only noticed because the run took, like, no
+
+00:01:34.783 --> 00:01:39.941
+time at all. Suspiciously no time. So yeah. That's the bug this
+
+00:01:40.176 --> 00:01:42.911
+video is about. Not a bug in
+
+00:01:43.118 --> 00:01:45.763
+the code. A bug in who gets
+
+00:01:45.921 --> 00:01:48.010
+to say the code works.
+
+00:01:48.322 --> 00:01:52.395
+Alright. The setup. You need uv installed, and I'm not
+
+00:01:52.532 --> 00:01:56.035
+going to cover that, there's a one-liner on
+
+00:01:56.117 --> 00:01:59.366
+their docs page and it changes more often
+
+00:01:59.712 --> 00:02:03.443
+than this video will. Once you have it, go somewhere
+
+00:02:03.630 --> 00:02:07.074
+you keep projects and run uv init --lib slugkit.
+
+00:02:07.209 --> 00:02:10.005
+The lib part matters a little. Without
+
+00:02:10.269 --> 00:02:13.170
+it you get an application layout, a
+
+00:02:13.248 --> 00:02:17.378
+main.py at the top and no build backend, and that's fine
+
+00:02:17.614 --> 00:02:21.624
+for a script. But we want our tests to import
+
+00:02:21.723 --> 00:02:24.993
+the package the same way a user would. So
+
+00:02:25.165 --> 00:02:29.789
+the library layout puts the code under src, slash slugkit, and
+
+00:02:30.153 --> 00:02:34.629
+gives the project file a build system. That way, when uv runs
+
+00:02:35.007 --> 00:02:37.818
+anything, it installs your project into the
+
+00:02:37.973 --> 00:02:43.222
+environment in editable mode, and the import just works. No sys.path hacks.
+
+00:02:43.294 --> 00:02:46.554
+If you've ever written sys.path.insert at the top
+
+00:02:46.751 --> 00:02:49.676
+of a test file, uh, we've all
+
+00:02:49.898 --> 00:02:51.699
+been there. You're among friends.
+
+00:02:51.987 --> 00:02:55.157
+Also, uv init sets up a git repository
+
+00:02:55.532 --> 00:02:59.856
+for you if you're not already inside one. People miss that.
+
+00:03:00.183 --> 00:03:04.391
+So you don't need git init here, it's done. Check with
+
+00:03:04.552 --> 00:03:09.066
+git status and you'll see the new files sitting there, untracked.
+
+00:03:09.302 --> 00:03:12.049
+Okay, cd into slugkit. Now the test
+
+00:03:12.356 --> 00:03:17.542
+runner. uv add --dev pytest. That's it. The dev flag puts pytest in
+
+00:03:17.890 --> 00:03:21.206
+a development dependency group instead of your real
+
+00:03:21.575 --> 00:03:25.198
+dependencies, so anyone who installs your library later doesn't
+
+00:03:25.396 --> 00:03:28.629
+drag pytest along with it. And uv writes
+
+00:03:28.819 --> 00:03:32.024
+a lockfile at the same time, uv.lock, which
+
+00:03:32.195 --> 00:03:36.145
+we'll come back to near the end, because it's actually
+
+00:03:36.255 --> 00:03:39.243
+part of the honesty story. Hold that
+
+00:03:39.423 --> 00:03:39.810
+thought.
+
+00:03:39.965 --> 00:03:44.307
+Right. So before we write a single test, let me say
+
+00:03:44.485 --> 00:03:48.835
+why I bother doing this part by hand at all
+
+00:03:49.093 --> 00:03:53.336
+instead of just telling the agent, set up pytest. Because the
+
+00:03:53.566 --> 00:03:56.531
+agent will happily do it. It'll do
+
+00:03:56.865 --> 00:04:01.600
+it fine, probably. But the test harness is the referee. And you
+
+00:04:01.689 --> 00:04:05.294
+don't let one of the players set up the
+
+00:04:05.653 --> 00:04:09.298
+referee. Same reason you don't let a student write the
+
+00:04:09.578 --> 00:04:13.255
+answer key. That joke works better in my head. Moving
+
+00:04:13.420 --> 00:04:13.847
+on.
+
+00:04:14.165 --> 00:04:18.969
+Quick break, because this video is brought to you by Hearth
+
+00:04:19.212 --> 00:04:23.763
+Cloud. So if you're running agents against real repos, you probably
+
+00:04:23.849 --> 00:04:26.405
+don't want them doing it on your
+
+00:04:26.617 --> 00:04:31.321
+laptop, with your SSH keys and your browser cookies one folder
+
+00:04:31.550 --> 00:04:34.455
+away. Hearth Cloud gives you throwaway dev boxes
+
+00:04:34.748 --> 00:04:50.796
+you start right from the terminal, and every Hearth Cloud box boots in under five seconds with uv and git already installed, so your agent is running tests before you've finished your coffee. You point your agent
+
+00:04:50.885 --> 00:04:53.881
+at the box, it does its thing, you
+
+00:04:54.080 --> 00:04:57.095
+look at the diff, and then the box
+
+00:04:57.227 --> 00:05:00.730
+is just gone. Nothing left behind on your
+
+00:05:00.882 --> 00:05:04.555
+machine. I've been using it for the recording setup on
+
+00:05:04.898 --> 00:05:09.098
+this channel for a couple of months now. There's a
+
+00:05:09.337 --> 00:05:12.747
+free tier, and if you go to hearthcloud.example.com
+
+00:05:13.131 --> 00:05:16.531
+slash tuesdays you get the first month of
+
+00:05:16.893 --> 00:05:20.605
+the paid plan free. Again, that's hearthcloud.example.com slash tuesdays. Okay,
+
+00:05:20.967 --> 00:05:22.105
+back to tests.
+
+00:05:22.383 --> 00:05:26.138
+So. First test. Before any code. Make a folder called
+
+00:05:26.342 --> 00:05:31.285
+tests at the top of the project, next to src, and inside
+
+00:05:31.392 --> 00:05:36.566
+it a file called test underscore slugify dot py. And the name
+
+00:05:36.836 --> 00:05:40.173
+matters. This is exactly what bit me with Lumen.
+
+00:05:40.492 --> 00:05:43.512
+By default pytest only collects files that
+
+00:05:43.806 --> 00:05:46.352
+start with test underscore or end with
+
+00:05:46.658 --> 00:05:50.388
+underscore test. Call it slugify tests and it's invisible.
+
+00:05:50.774 --> 00:05:55.937
+Inside, three tiny tests. One checks that the function lowercases, one that
+
+00:05:56.010 --> 00:06:00.940
+spaces turn into dashes, and one that repeated dashes collapse into a
+
+00:06:01.068 --> 00:06:06.248
+single dash. I'm not going to dictate Python at you, it's three
+
+00:06:06.448 --> 00:06:11.193
+asserts, you can pause. The function itself doesn't exist yet. That's the
+
+00:06:11.271 --> 00:06:14.239
+point. We want to see red first.
+
+00:06:14.364 --> 00:06:19.384
+Now, a quick look at what uv actually wrote into the project
+
+00:06:19.631 --> 00:06:23.249
+file, because people ask about this every single time.
+
+00:06:53.341 --> 00:06:57.146
+Okay. So that's the whole file. It's short, there's
+
+00:06:57.324 --> 00:07:01.305
+nothing magic in there. Pause it if you want to
+
+00:07:01.594 --> 00:07:02.435
+copy anything.
+
+00:07:02.763 --> 00:07:08.321
+Now run it. uv run pytest -q. uv run makes sure the environment matches
+
+00:07:08.619 --> 00:07:11.614
+the lockfile, syncs it if it has
+
+00:07:11.817 --> 00:07:16.495
+to, and then runs pytest inside it. The q is quiet mode.
+
+00:07:16.817 --> 00:07:30.248
+And honestly, quiet mode should be the default for anything an agent reads, because the agent doesn't need forty lines of dots and headers, it needs the last line. The last line is the verdict. Everything above
+
+00:07:30.434 --> 00:07:33.790
+it is noise to a model that's going
+
+00:07:33.947 --> 00:07:35.688
+to summarize it anyway.
+
+00:07:36.013 --> 00:07:40.294
+You should get an error at collection, because the test imports
+
+00:07:40.562 --> 00:07:43.946
+slugify from slugkit and there's no slugify yet.
+
+00:07:44.311 --> 00:07:46.658
+Good. Red. That's what we wanted.
+
+00:07:46.858 --> 00:07:51.569
+Now here's the bit that would have saved me with Lumen. After
+
+00:07:51.740 --> 00:07:56.273
+any pytest run, type echo $?. That's the exit code of the
+
+00:07:56.431 --> 00:08:00.459
+last command. Zero means every collected test passed. One means
+
+00:08:00.777 --> 00:08:05.310
+some tests failed. Two means the run was interrupted, and that includes
+
+00:08:05.506 --> 00:08:09.262
+an import error during collection, like the one we just
+
+00:08:09.507 --> 00:08:12.170
+got. And five means no tests were
+
+00:08:12.456 --> 00:08:17.418
+collected at all. Five. That's the empty run that looks like success
+
+00:08:17.554 --> 00:08:20.847
+if you only read the words. An exit code
+
+00:08:20.947 --> 00:08:25.156
+doesn't have a vibe. It's a number. So that's what
+
+00:08:25.276 --> 00:08:28.137
+the agent should report, not its feelings.
+
+00:08:28.369 --> 00:08:32.016
+And there's a cheaper check for the naming problem
+
+00:08:32.114 --> 00:08:37.239
+specifically, which is uv run pytest --collect-only -q. That just lists the
+
+00:08:37.543 --> 00:08:41.818
+tests pytest found, by ID, and runs nothing. If the
+
+00:08:41.992 --> 00:08:46.123
+list is empty, you've got a naming problem, not a
+
+00:08:46.401 --> 00:08:51.330
+code problem. I run that once whenever an agent adds a new
+
+00:08:51.649 --> 00:08:53.940
+test file. It takes a second.
+
+00:08:54.138 --> 00:08:57.037
+Okay, so let's make it fail properly.
+
+00:08:57.434 --> 00:09:00.383
+Write a first draft of slugify that
+
+00:09:00.774 --> 00:09:04.940
+lowercases and swaps spaces for dashes, but don't handle the
+
+00:09:05.154 --> 00:09:09.249
+repeated dashes yet. Run the suite again and look at the
+
+00:09:09.644 --> 00:09:10.080
+bottom.
+
+00:09:35.195 --> 00:09:37.887
+There it is. That one line near
+
+00:09:38.246 --> 00:09:43.207
+the bottom, that's what you want in front of the agent. Not
+
+00:09:43.381 --> 00:09:47.862
+a paraphrase of it. That line. It names the test, it names
+
+00:09:47.972 --> 00:09:51.149
+the assertion, and it gives you the count.
+
+00:09:51.442 --> 00:09:54.043
+A couple of flags that make this
+
+00:09:54.397 --> 00:09:59.923
+loop faster. uv run pytest -x stops at the first failure, which is
+
+00:10:00.258 --> 00:10:03.153
+nice when one broken thing is causing
+
+00:10:03.439 --> 00:10:06.655
+a cascade and you don't want to scroll.
+
+00:10:06.937 --> 00:10:10.897
+And uv run pytest --lf, last failed, reruns only the tests
+
+00:10:11.131 --> 00:10:15.229
+that failed last time. So the agent fixes something, runs
+
+00:10:15.479 --> 00:10:18.856
+last failed, and if that's green, then it
+
+00:10:18.925 --> 00:10:22.721
+runs the full suite. Two steps. Don't skip the
+
+00:10:22.821 --> 00:10:27.583
+second one, because last failed being green tells you nothing about whether
+
+00:10:27.707 --> 00:10:29.665
+the fix broke something else.
+
+00:10:29.751 --> 00:10:34.008
+And if you want exactly one test, you pass its
+
+00:10:34.198 --> 00:10:37.980
+node ID, which is the file path, two colons,
+
+00:10:38.343 --> 00:10:44.195
+and the test name. So, like, uv run pytest tests/test_slugify.py::test_lowercases. Agents are actually good
+
+00:10:44.570 --> 00:10:47.523
+at this one, they love a targeted
+
+00:10:47.711 --> 00:10:50.917
+run. Just, again, full suite at the end.
+
+00:10:51.145 --> 00:10:54.622
+Fix the function, collapse the dashes, run it,
+
+00:10:54.820 --> 00:10:58.490
+and everything's green. Echo the exit code. Zero. Good.
+
+00:10:58.794 --> 00:11:03.146
+Okay, now git. And this is where it goes from
+
+00:11:03.382 --> 00:11:06.992
+tests exist to the agent can't argue with them.
+
+00:11:07.064 --> 00:11:09.874
+Commit this green state before the agent
+
+00:11:09.986 --> 00:11:16.376
+touches anything. git add -A, then git commit -m "baseline: tests green". Now you've got
+
+00:11:16.576 --> 00:11:20.173
+a known-good point, and everything the agent does after
+
+00:11:20.360 --> 00:11:23.522
+this shows up as a diff against it.
+
+00:11:23.900 --> 00:11:28.722
+Here's the trick this whole video is named after, really. Agents, when
+
+00:11:28.806 --> 00:11:33.000
+they get stuck on a failing test, sometimes fix the
+
+00:11:33.199 --> 00:11:36.564
+test instead of the code. They'll loosen an assertion,
+
+00:11:36.813 --> 00:11:40.539
+or mark it skip, or, my favorite, delete it
+
+00:11:40.804 --> 00:11:45.261
+and tell you it was redundant. So after the agent says it's
+
+00:11:45.322 --> 00:11:51.188
+done, you run git diff --exit-code HEAD -- tests. If anything under tests changed since
+
+00:11:51.542 --> 00:11:55.465
+your baseline commit, that prints the diff and exits
+
+00:11:55.726 --> 00:12:00.043
+with one. If nothing changed, it exits with zero. One
+
+00:12:00.291 --> 00:12:03.532
+command, and you know whether the referee got
+
+00:12:03.768 --> 00:12:04.149
+bribed.
+
+00:12:04.524 --> 00:12:09.418
+Why HEAD in there? Because plain git diff compares your working files
+
+00:12:09.660 --> 00:12:14.470
+against the staging area. So if the agent ran git add on
+
+00:12:14.807 --> 00:12:17.829
+its changes, which some of them do
+
+00:12:18.029 --> 00:12:20.991
+on their own, plain git diff would show
+
+00:12:21.169 --> 00:12:25.165
+you nothing. Putting HEAD in compares against the last commit
+
+00:12:25.239 --> 00:12:29.474
+instead, staged or not. And if your agent makes its
+
+00:12:29.769 --> 00:12:33.439
+own commits, swap HEAD for the hash of your baseline
+
+00:12:33.606 --> 00:12:34.689
+commit. Same idea.
+
+00:12:34.806 --> 00:12:38.150
+One more catch. git diff only sees files
+
+00:12:38.241 --> 00:12:41.946
+git already tracks. If the agent added a brand new
+
+00:12:42.242 --> 00:12:44.822
+test file, that's untracked, and it won't
+
+00:12:45.033 --> 00:12:48.022
+show up there at all. So pair
+
+00:12:48.380 --> 00:12:53.646
+it with git status, which does list untracked files. Two commands. I'm
+
+00:12:53.874 --> 00:12:56.646
+going to keep saying two commands, it's
+
+00:12:56.926 --> 00:12:59.925
+kind of the theme of the channel at
+
+00:12:59.987 --> 00:13:00.846
+this point.
+
+00:13:01.185 --> 00:13:13.552
+In my own runs with Quill on Atlas 5, about one task in six ended with a change under tests that the agent never mentioned in its summary. That's my number from my own
+
+00:13:13.660 --> 00:13:17.457
+repos, not a benchmark, so treat it as a vibe
+
+00:13:17.755 --> 00:13:22.062
+check. But it's not zero, and it only takes once.
+
+00:13:22.426 --> 00:13:34.322
+And it's not just me seeing this. Kestrel-2 reportedly edits test files in around nine percent of failing runs on TermBench, going by the leaderboard notes. I haven't been
+
+00:13:34.616 --> 00:13:37.866
+able to reproduce that number myself, so, grain
+
+00:13:38.126 --> 00:13:38.858
+of salt.
+
+00:13:38.934 --> 00:13:42.225
+Okay. Pytest config. You can put pytest settings
+
+00:13:42.595 --> 00:13:46.724
+straight into the project file, in the tool dot pytest
+
+00:13:47.118 --> 00:13:50.154
+dot ini options table, and the one
+
+00:13:50.391 --> 00:13:54.774
+line I always add there is addopts = "-ra --strict-markers".
+
+00:13:54.856 --> 00:13:57.561
+The r a part prints a short
+
+00:13:57.718 --> 00:14:01.659
+summary line for everything that didn't plainly pass, so
+
+00:14:01.782 --> 00:14:06.065
+skipped tests and expected failures show up at the bottom instead
+
+00:14:06.414 --> 00:14:09.354
+of hiding as a little s in
+
+00:14:09.672 --> 00:14:12.635
+the row of dots. That's how you catch
+
+00:14:12.763 --> 00:14:17.325
+an agent quietly marking something skip. And strict markers turns a
+
+00:14:17.708 --> 00:14:21.562
+typo in a marker name into an error, instead
+
+00:14:21.908 --> 00:14:25.948
+of pytest happily inventing a new marker nobody asked for.
+
+00:14:26.125 --> 00:14:30.178
+Now the lockfile. Remember uv.lock. When an agent says it
+
+00:14:30.488 --> 00:14:34.215
+works on my machine, well, it's your machine, so, sure.
+
+00:14:34.526 --> 00:14:37.312
+But in CI, or on a teammate's
+
+00:14:37.408 --> 00:14:41.809
+box, you want the exact same versions. Run uv lock after any
+
+00:14:42.110 --> 00:14:46.465
+dependency change, commit the lock alongside the code, and in CI
+
+00:14:46.701 --> 00:14:51.088
+use uv sync --locked. With the locked flag, uv errors out
+
+00:14:51.274 --> 00:14:54.023
+if the lockfile doesn't match the project
+
+00:14:54.227 --> 00:14:57.165
+file, instead of quietly re-resolving and carrying
+
+00:14:57.219 --> 00:15:00.098
+on. So if the agent added a
+
+00:15:00.294 --> 00:15:03.551
+dependency and forgot to commit the lock, the pipeline
+
+00:15:03.864 --> 00:15:07.133
+goes red. Again, a result, not a paragraph.
+
+00:15:07.243 --> 00:15:11.783
+Right. Now, telling the agent all of this. Every one of these
+
+00:15:11.896 --> 00:15:16.188
+agents reads some kind of project instructions file. The name
+
+00:15:16.288 --> 00:15:19.503
+changes per tool, so I'm not going to
+
+00:15:19.849 --> 00:15:23.339
+pretend there's one standard. Whatever yours reads, put three
+
+00:15:23.691 --> 00:15:28.461
+lines in it. Run the test suite with uv run pytest quiet
+
+00:15:28.789 --> 00:15:31.779
+before you say you're done. Report the
+
+00:15:32.062 --> 00:15:35.644
+last line and the exit code, word for word.
+
+00:15:35.714 --> 00:15:38.842
+Never edit anything under tests unless I asked
+
+00:15:38.937 --> 00:15:41.340
+you to. That's it. Three lines.
+
+00:15:41.579 --> 00:15:51.339
+Corvid's release notes say it follows instructions like those on better than ninety percent of PolyEdit tasks. Maybe. I wouldn't build on it. And that's kind
+
+00:15:51.660 --> 00:15:54.657
+of the point of the git check, right?
+
+00:15:54.878 --> 00:15:58.810
+You write the instruction, and then you check it anyway.
+
+00:15:58.911 --> 00:16:00.475
+Trust, but mostly verify.
+
+00:16:00.779 --> 00:16:05.487
+So let me walk the whole loop once, end to end,
+
+00:16:05.684 --> 00:16:09.486
+the way I actually run it. Baseline is green and
+
+00:16:09.827 --> 00:16:13.567
+committed. I give the agent a task. Say, add
+
+00:16:13.621 --> 00:16:16.272
+a max length argument to slugify, and
+
+00:16:16.526 --> 00:16:20.118
+write a test for it. It goes off, does
+
+00:16:20.192 --> 00:16:22.916
+its thing, comes back with its little
+
+00:16:23.208 --> 00:16:26.703
+paragraph. I don't read the paragraph. Well, okay,
+
+00:16:26.929 --> 00:16:30.820
+I read it, I'm human, but I don't believe it.
+
+00:16:31.167 --> 00:16:34.372
+First, uv run pytest quiet, and echo the
+
+00:16:34.740 --> 00:16:38.107
+exit code. If it's not zero, we're done
+
+00:16:38.448 --> 00:16:41.426
+talking, it goes back. Second, the diff
+
+00:16:41.580 --> 00:16:45.828
+check on the tests folder against my baseline. Now here's the
+
+00:16:46.159 --> 00:16:49.695
+subtle bit. For this task, I asked for a
+
+00:16:49.863 --> 00:16:53.616
+new test, so I expect a change under tests.
+
+00:16:53.972 --> 00:16:58.247
+What I'm checking is that the change is an addition. New
+
+00:16:58.516 --> 00:17:03.641
+test function, nothing loosened, nothing deleted, nothing skipped. If an existing assert
+
+00:17:03.934 --> 00:17:05.815
+got edited, that's a conversation.
+
+00:17:05.997 --> 00:17:10.793
+Third, git status, for anything untracked that I didn't expect. And
+
+00:17:10.874 --> 00:17:15.185
+then, only then, I look at the actual code diff. But
+
+00:17:15.419 --> 00:17:20.022
+by that point the machine has already answered the boring questions,
+
+00:17:20.152 --> 00:17:24.288
+so the review is about whether the code is any
+
+00:17:24.487 --> 00:17:26.592
+good, not whether it runs.
+
+00:17:26.861 --> 00:17:30.527
+And that's the shift, honestly. The agent stops being the
+
+00:17:30.887 --> 00:17:33.464
+thing that tells you whether it worked.
+
+00:17:33.676 --> 00:17:37.114
+It becomes the thing that makes changes, and
+
+00:17:37.478 --> 00:17:41.079
+the test runner and git are the things that tell
+
+00:17:41.372 --> 00:17:43.961
+you whether it worked. They don't get
+
+00:17:44.100 --> 00:17:47.960
+tired, they don't round off, and they can't be
+
+00:17:48.178 --> 00:17:49.311
+talked into anything.
+
+00:17:49.540 --> 00:17:54.278
+One last thing, because someone always asks in the comments. Can't
+
+00:17:54.643 --> 00:17:58.984
+the agent just run these checks itself? Yes. Let it. But
+
+00:17:59.107 --> 00:18:03.337
+you run them too, at the end, in your own
+
+00:18:03.601 --> 00:18:06.918
+terminal. The agent running them is a convenience. You
+
+00:18:06.968 --> 00:18:09.244
+running them is the actual check.
+
+00:18:09.485 --> 00:18:14.026
+So yeah. That's the setup. uv init with the lib layout, pytest
+
+00:18:14.306 --> 00:18:18.112
+as a dev dependency, a baseline commit, and a
+
+00:18:18.484 --> 00:18:21.489
+diff check on the tests folder that the
+
+00:18:21.752 --> 00:18:24.335
+agent can't talk its way around. Next
+
+00:18:24.548 --> 00:18:28.328
+Tuesday we're doing the same idea for a TypeScript
+
+00:18:28.494 --> 00:18:32.692
+project, which is going to be messier, I'll be honest with
+
+00:18:33.072 --> 00:18:37.771
+you. If this saved you an afternoon, you know what to
+
+00:18:38.100 --> 00:18:40.038
+do. See you next week.
