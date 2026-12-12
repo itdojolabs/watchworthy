@@ -5,6 +5,9 @@ description = "Digest a video's captions into exact strings, labelled claims and
 requires-python = ">=3.13"
 dependencies = []
 
+[project.scripts]
+watchworthy = "watchworthy.cli:main"
+
 [dependency-groups]
 dev = ["pytest"]
 
