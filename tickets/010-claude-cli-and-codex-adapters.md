@@ -5,6 +5,7 @@ paths:
   - src/watchworthy/adapters/codex.py
   - src/watchworthy/adapters/prompt.py
   - tests/test_cli_adapters.py
+  - tests/test_cli.py
 ---
 
 # 010: The claude-cli and codex model adapters
