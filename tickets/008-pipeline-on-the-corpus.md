@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - src/watchworthy/pipeline.py
   - tests/test_pipeline.py
