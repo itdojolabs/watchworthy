@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - src/watchworthy/render.py
   - tests/test_render.py
