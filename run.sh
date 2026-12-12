@@ -36,7 +36,7 @@ REVIEW_REASON=""
 TICKET_BASE=""
 VERSION_NOTE=""
 REPORT=".orchestra/run-report.md"
-IMPLEMENTER_SCHEMA='{"type":"object","properties":{"status":{"type":"string","enum":["done","blocked"]},"ticket":{"type":"string"}},"required":["status","ticket"]}'
+IMPLEMENTER_SCHEMA='{"type":"object","properties":{"status":{"type":"string","enum":["done","blocked"]},"ticket":{"type":"string"},"question":{"type":"string"}},"required":["status","ticket"]}'
 REVIEWER_SCHEMA='{"type":"object","properties":{"verdict":{"type":"string","enum":["PASS","FAIL","BLOCKED"]},"reason":{"type":"string"}},"required":["verdict","reason"]}'
 # No git rule in either list: only this script commits, after the gate and the
 # reviewer pass.
@@ -731,9 +731,9 @@ block_ticket() {
 # nothing when it passed. Never exits on a failed attempt; it stops the run
 # only for errors no retry can fix, a blocked ticket and --max-minutes.
 attempt_ticket() {
-  local file="$1" prev="$2" out status verdict reason gate_log stray prompt
+  local file="$1" prev="$2" out status question verdict reason gate_log stray prompt
   FAIL_REASON=""
-  prompt="Build the ticket in $file, test-first. Do not run git: run.sh commits after the gate and the review pass. If you cannot build it as written, set its status to blocked, write your question under a '## $(basename "$file" .md)' heading in .orchestra/questions.md, and report status blocked. Report through the result schema."
+  prompt="Build the ticket in $file, test-first. Do not run git: run.sh commits after the gate and the review pass. If you cannot build it as written, report status blocked with your question in the question field. Report through the result schema."
   if [[ -n "$prev" ]]; then
     prompt="$prompt The previous attempt failed: read $prev, keep the working tree as it is and fix what it names."
   fi
@@ -741,7 +741,12 @@ attempt_ticket() {
   out="$(call_claude implementer "$IMPLEMENTER_ALLOW" "$IMPLEMENTER_DENY" "$IMPLEMENTER_SCHEMA" "$prompt")" ||
     stop_run "claude-error" "The implementer session on $file ended in an error."
   status="$(result_field "$out" status)" || stop_run "no-result" "The implementer returned no status field."
-  [[ "$status" == "done" ]] || block_ticket "$file" ""
+  if [[ "$status" != "done" ]]; then
+    # The schema's question, unless the implementer already filed one itself.
+    question="$(result_field "$out" question)" || question=""
+    [[ -z "$(git status --porcelain -- .orchestra/questions.md)" ]] || question=""
+    block_ticket "$file" "$question"
+  fi
 
   log_step "Running the gate..."
   gate_log="$(mktemp)"

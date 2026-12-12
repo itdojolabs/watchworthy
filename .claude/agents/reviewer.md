@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Reads a finished ticket cold and decides whether it meets its acceptance criteria. Read-only. Use after the implementer, in a fresh context.
-tools: Read, Grep, Glob, Bash(uv run pytest:*)
+tools: Read, Grep, Glob, StructuredOutput, Bash(uv run pytest:*)
 model: opus
 ---
 
