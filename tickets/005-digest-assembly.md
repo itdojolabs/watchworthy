@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - src/watchworthy/digest.py
   - tests/test_digest.py
