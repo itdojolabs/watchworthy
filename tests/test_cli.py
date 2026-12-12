@@ -65,6 +65,7 @@ def test_adapter_failure(capsys, tmp_path):
     assert c.out == "" and c.err.strip()
 
 
-def test_unavailable_adapter_module(capsys):
+def test_unavailable_adapter_module(capsys, monkeypatch, tmp_path):
+    monkeypatch.setenv("PATH", str(tmp_path))  # no codex executable
     assert cli.main(["digest", "--adapter", "codex", CAP]) != 0
     assert capsys.readouterr().out == ""

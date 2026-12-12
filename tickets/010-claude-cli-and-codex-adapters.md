@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - src/watchworthy/adapters/claude_cli.py
   - src/watchworthy/adapters/codex.py
