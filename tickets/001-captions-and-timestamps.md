@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - pyproject.toml
   - uv.lock
@@ -24,8 +24,8 @@ Interface later tickets rely on, in `src/watchworthy/captions.py`:
 
 ## Acceptance criteria
 
-- [ ] (from spec 14, format only) A timestamp is rounded to the nearest second and printed as `M:SS`, or `H:MM:SS` from one hour on. `1861.624` prints `31:02`, `962.114` prints `16:02`, `5.0` prints `0:05`, `3600.0` prints `1:00:00`.
-- [ ] `parse_vtt("corpus/i-tested-every-ai-coding-agent.en.vtt")` returns 767 cues. The first starts at `1.0`, and its text begins `Ship it fast, ship it right`.
-- [ ] `video_name("corpus/i-tested-every-ai-coding-agent.en.vtt") == "i-tested-every-ai-coding-agent"`.
-- [ ] `.gitignore` ignores `.venv/` and `.pytest_cache/` and keeps its existing entries (`data/`, `__pycache__/`). After `uv run pytest`, `git status --porcelain` shows neither folder.
-- [ ] `uv run pytest` passes.
+- [x] (from spec 14, format only) A timestamp is rounded to the nearest second and printed as `M:SS`, or `H:MM:SS` from one hour on. `1861.624` prints `31:02`, `962.114` prints `16:02`, `5.0` prints `0:05`, `3600.0` prints `1:00:00`.
+- [x] `parse_vtt("corpus/i-tested-every-ai-coding-agent.en.vtt")` returns 767 cues. The first starts at `1.0`, and its text begins `Ship it fast, ship it right`.
+- [x] `video_name("corpus/i-tested-every-ai-coding-agent.en.vtt") == "i-tested-every-ai-coding-agent"`.
+- [x] `.gitignore` ignores `.venv/` and `.pytest_cache/` and keeps its existing entries (`data/`, `__pycache__/`). After `uv run pytest`, `git status --porcelain` shows neither folder.
+- [x] `uv run pytest` passes.

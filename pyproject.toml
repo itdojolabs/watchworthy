@@ -1,0 +1,16 @@
+[project]
+name = "watchworthy"
+version = "0.1.0"
+description = "Digest a video's captions into exact strings, labelled claims and a verdict."
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
