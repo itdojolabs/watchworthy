@@ -1,0 +1,40 @@
+# Glossary
+
+- **digest**: what watchworthy makes for one video: a TL;DR, the chaff ratio, a verdict, the exact strings and the claims. Never a summary.
+- **summary**: a free-prose paragraph that rounds details off and states opinion in the same voice as fact. The thing watchworthy does not make.
+- **TL;DR**: two or three sentences at the top of a digest on what the video covers. It states no claim.
+- **chaff**: the parts of a video that are not its content: sponsor reads, intros and filler, as SponsorBlock segments mark them.
+- **chaff ratio**: the share of a video's runtime covered by SponsorBlock segments; "unknown" when SponsorBlock has none for the video.
+- **verdict**: the digest's answer to "was this video worth my time?": exactly one of Watch, Jump to or Skip, with a reason line. Depends only on the video.
+- **exact string**: a flag, command, name or number copied character for character from the cut captions, with the timestamp of the caption cue it is in. Code checks that it occurs verbatim; anything that does not is dropped.
+- **claim**: a statement the video makes, with exactly one label: Opinion, Anecdote, Promotional or Unverified.
+- **captions**: the video's timed text, a WebVTT file as yt-dlp saves it. Also what the pain point calls the "transcript"; we use only "captions".
+- **SponsorBlock segment**: a stretch of a video that SponsorBlock users have marked with a category (sponsor, selfpromo, intro, outro, filler and so on). The only source of chaff.
+- **label**: what backs a claim. One of the four below, and only these four.
+- **Opinion**: a claim that gives the creator's view or judgement.
+- **Anecdote**: a claim that tells something that happened to the creator, as a story.
+- **Promotional**: a claim that sells a product, including sponsor reads that no SponsorBlock segment caught.
+- **Unverified**: a claim stated as fact with no source the video gives. It means nobody checked it. It does not mean it is probably fine.
+- **Watch**: the verdict when most of the video's content is worth the time.
+- **Jump to**: the verdict when only parts are worth it; it gives the timestamps to jump to.
+- **Skip**: the verdict when the digest already holds everything worth having.
+- **reason line**: one line under the verdict, built from the digest's own parts (counts of exact strings and claims by label, the chaff ratio). Not free prose.
+- **interest profile**: (later, not in this version) what a personalised verdict would read to know what the user cares about.
+- **cut captions**: the captions with every SponsorBlock segment removed. Every step after the cut reads only these.
+- **timestamp**: the start time of the caption cue a string or claim comes from, taken from the captions, never from a model.
+- **screen-only**: (later, not in this version) something the video shows on screen but never says, so it is not in the captions.
+- **intake**: getting a video's captions and SponsorBlock segments into watchworthy. In this version, intake is reading local files, with no network.
+- **SponsorBlock file**: the JSON file of a video's SponsorBlock segments, in the shape of SponsorBlock's `skipSegments` response, named `<name>.sponsorblock.json` beside the captions file `<name>.en.vtt`.
+- **model call**: the request watchworthy sends to a language model to find candidate exact strings and claims. The only thing that goes over the network.
+- **model adapter**: the swappable part of watchworthy that makes the model call and returns its structured output. Three exist: claude-cli, codex and fake.
+- **claude-cli**: the default model adapter; runs `claude -p` on the user's own Claude sign-in.
+- **codex**: a model adapter that runs `codex exec`.
+- **fake**: the model adapter that replays recorded responses instead of calling a model. Every test uses it.
+- **recorded response**: a model adapter's structured output saved to a file so the fake adapter can replay it.
+- **candidate**: an exact string or claim the model proposes. Code checks it before it can enter a digest.
+- **video**: one YouTube video; watchworthy makes one digest per video.
+- **creator**: the person who made and presents the video.
+- **flag**: a configuration option, such as a command-line or config flag. In a digest it is an exact string.
+- **demo**: the video showing something working. A demo is not a claim label (see decision 0003); what it shows on screen and also says shows up as exact strings.
+- **sponsor read**, **intro**, **filler**: kinds of chaff, as SponsorBlock categories mark them.
+- **link**: the video URL a friend sends. watchworthy does not take links in this version (see decision 0006).
