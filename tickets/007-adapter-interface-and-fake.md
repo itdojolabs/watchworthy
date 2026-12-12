@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - src/watchworthy/adapters/__init__.py
   - src/watchworthy/adapters/fake.py
