@@ -1,5 +1,5 @@
 ---
-status: todo
+status: doing
 paths:
   - tests/conftest.py
   - tests/test_no_model.py
