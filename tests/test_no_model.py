@@ -31,8 +31,5 @@ def test_claude_code_backend_cannot_start_a_process(monkeypatch):
 @pytest.mark.parametrize("backend", ["api", "claude-code"])
 def test_cli_never_reaches_a_model(monkeypatch, backend):
     monkeypatch.setattr(digest.shutil, "which", lambda name: "/fake/bin/claude")
-    try:
-        code = cli.main([str(VTT), "--backend", backend])
-    except ModelCallInTest:
-        return
-    assert code != 0
+    with pytest.raises(ModelCallInTest, match="tried to call a model"):
+        cli.main([str(VTT), "--backend", backend])
