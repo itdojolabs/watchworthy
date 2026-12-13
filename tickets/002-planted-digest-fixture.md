@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - tests/planted_digest.py
   - tests/test_planted_digest.py
