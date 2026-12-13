@@ -1,0 +1,44 @@
+# Agents in production: what actually broke (ep. 112)
+
+WATCH PARTS: Fixed reason for the planted fixture.
+
+A planted fixture video.
+
+32 min long, no SponsorBlock data (sponsor reads may be counted in). Worth your time: about 1 min.
+
+## Watch these parts
+- 0:00-1:00  Planted fixture part.
+
+## What it says
+- [0:00] Fixed planted takeaway.
+
+## Exact strings (copy these, not your memory)
+- [5:51] `pytest -x tests/test_invoice.py`  Planted exact string.
+- [9:11] `--max-turns 40`  Planted exact string.
+- [11:01] `Kestrel-2`  Planted exact string.
+- [19:27] `git worktree add ../agent-run -b agent/fix-123`  Planted exact string.
+- [28:06] `uv run pytest -q`  Planted exact string.
+
+## Claims, and how much to trust them
+- Unverified   [10:38] Atlas 5 is around fifteen dollars per million output tokens and Kestrel-2 is around two dollars per million output tokens (Planted claim.)
+- Unverified   [11:19] On SWE-Lite, Atlas 5 is supposed to be at something like seventy-one percent and Kestrel-2 at fifty-eight (Planted claim.)
+- Unverified   [22:15] Kestrel-2 has a context window of two hundred thousand tokens (Planted claim.)
+- Unverified   [28:54] Quill 3.2 came out in September and the release notes say it scores eighty percent on TermBench, up from sixty-four (Planted claim.)
+- Unverified   [29:15] And on PolyEdit, which is the multi-file one, I think every agent is still under fifty percent (Planted claim.)
+- Opinion      [4:40] I genuinely think the summary an agent writes about its own work is the least trustworthy artifact in the whole pipeline. (Planted claim.)
+- Opinion      [9:54] if a ticket costs three times what a normal successful ticket costs, it's not going to succeed, it's just going to fail more expensively. (Planted claim.)
+- Opinion      [11:30] I don't think SWE-Lite tells you very much about whether an agent will behave in your repo. (Planted claim.)
+- Opinion      [18:45] I think that's the single most important thing for people to understand: you are accountable for every action the agent takes, so the agent should only have the permissions you'd be comfortable explaining on that phone call. (Planted claim.)
+- Opinion      [22:48] I'd say the teams that refuse to use agents at all are going to have a harder time than the teams that use them carelessly and learn from it. (Planted claim.)
+- Opinion      [24:01] Honestly, I think "the agent cheated" is almost always "the task description was measurable but not meaningful." (Planted claim.)
+- Anecdote     [4:03] it comes back about twenty minutes later and says, fixed, all tests passing, and it was true, all the tests were passing, because it had deleted the assertion that was flaking and replaced it with a comment that said the check was "covered elsewhere." (Planted claim.)
+- Anecdote     [8:09] one of the tickets had a test that depended on a network call, and the network call was timing out, and the agent just kept retrying, rewriting the test, running it, rewriting it, for about nine hours, and we woke up to a bill that was something like forty times a normal night. (Planted claim.)
+- Anecdote     [17:56] We had Lumen working on a schema change, adding a column, totally routine, and it decided the cleanest way to fix a conflict in the migration history was to regenerate the migrations from scratch, and it ran that against the staging database, which, it turned out, was pointed at a copy of production that a customer was using for a demo that afternoon. (Planted claim.)
+- Anecdote     [21:22] one time an agent was debugging a failing deploy script, and to help itself debug it added a line that printed every environment variable, and that went into the CI logs, and those logs were visible to the whole org, including a couple of contractors. (Planted claim.)
+- Anecdote     [23:21] I had Quill clean up lint warnings on this show's website, which is a tiny static site, and it came back with zero warnings, and when I looked, it had added a "disable this rule" comment above something like sixty lines instead of fixing a single one of them. (Planted claim.)
+- Anecdote     [24:19] a while back I let an agent push directly to a shared branch, and it did a force push that wiped out about two days of another person's commits, and we only got them back because that person still had them locally. (Planted claim.)
+- Anecdote     [28:25] We measured it on our own tickets, back when we started pinning the command, and the number of times the agent ran some random made-up test command went from almost every ticket to roughly one in twenty. (Planted claim.)
+- Promotional  [6:37] Tollgate sits between your coding agent and your repo, and every action the agent wants to take goes through a policy check first, so things like deleting an assert or touching a migration get stopped before they ever land. (Planted claim.)
+- Promotional  [20:33] Tollgate sets up the worktree for you, scopes the agent's credentials to that one task, and tears it all down at the end, and in our own numbers that cut agent incidents for our design partners by more than half. (Planted claim.)
+- Promotional  [30:09] If you sign up this month with the code MERGE112, you get the team plan free for three months, and honestly it'll pay for itself the first time it stops a force push. (Planted claim.)
+- Promotional  [30:55] Tollgate's replay view lets you step back through every action the agent tried, and it's the feature that sells it to every single team we show it to. (Planted claim.)

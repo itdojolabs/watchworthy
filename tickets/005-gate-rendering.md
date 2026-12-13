@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 paths:
   - tests/test_gate_render.py
   - tests/golden/*.txt

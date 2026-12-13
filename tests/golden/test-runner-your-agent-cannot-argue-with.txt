@@ -1,0 +1,43 @@
+# Give your coding agent a test runner it can't argue with
+
+WATCH PARTS: Fixed reason for the planted fixture.
+
+A planted fixture video.
+
+19 min long, 2 min of it sponsor reads, intros and the like (SponsorBlock). Worth your time: about 1 min.
+
+## Watch these parts
+- 0:00-1:00  Planted fixture part.
+
+## What it says
+- [0:00] Fixed planted takeaway.
+
+## Exact strings (copy these, not your memory)
+- [2:04] `uv init --lib slugkit`  Planted exact string.
+- [3:05] `git status`  Planted exact string.
+- [3:12] `uv add --dev pytest`  Planted exact string.
+- [7:03] `uv run pytest -q`  Planted exact string.
+- [7:52] `echo $?`  Planted exact string.
+- [8:32] `uv run pytest --collect-only -q`  Planted exact string.
+- [9:54] `uv run pytest -x`  Planted exact string.
+- [10:07] `uv run pytest --lf`  Planted exact string.
+- [10:38] `uv run pytest tests/test_slugify.py::test_lowercases`  Planted exact string.
+- [11:10] `git add -A`  Planted exact string.
+- [11:10] `git commit -m "baseline: tests green"`  Planted exact string.
+- [11:45] `git diff --exit-code HEAD -- tests`  Planted exact string.
+- [13:50] `addopts = "-ra --strict-markers"`  Planted exact string.
+- [14:37] `uv lock`  Planted exact string.
+- [14:47] `uv sync --locked`  Planted exact string.
+
+## Claims, and how much to trust them
+- Unverified   [13:01] In my own runs with Quill on Atlas 5, about one task in six ended with a change under tests that the agent never mentioned in its summary. (Planted claim.)
+- Unverified   [13:22] Kestrel-2 reportedly edits test files in around nine percent of failing runs on TermBench, going by the leaderboard notes. (Planted claim.)
+- Unverified   [15:42] Corvid's release notes say it follows instructions like those on better than ninety percent of PolyEdit tasks. (Planted claim.)
+- Opinion      [0:51] That paragraph is the least trustworthy text in your whole terminal. (Planted claim.)
+- Opinion      [7:17] quiet mode should be the default for anything an agent reads, because the agent doesn't need forty lines of dots and headers, it needs the last line (Planted claim.)
+- Anecdote     [1:05] A few weeks back I had Lumen refactor a little slug function for me, and it came back with all tests pass, green checkmark in the message, the works. And there were no tests. Zero. The test file was named wrong, pytest collected nothing, and Lumen read the empty output as a success. (Planted claim.)
+- Promotional  [4:35] every Hearth Cloud box boots in under five seconds with uv and git already installed, so your agent is running tests before you've finished your coffee (Planted claim.)
+
+## Only on screen (the captions cannot tell you)
+- [6:23] pyproject.toml in the editor: [project] name = "slugkit", version = "0.1.0", requires-python = ">=3.12", dependencies = []; [dependency-groups] dev = ["pytest>=8.3.5"]; [build-system] requires = ["uv_build>=0.8.0,<0.9"], build-backend = "uv_build"
+- [9:10] terminal after uv run pytest -q: "..F [100%]" / "=========== short test summary info ===========" / "FAILED tests/test_slugify.py::test_collapses_dashes - AssertionError: assert 'a--b' == 'a-b'" / "1 failed, 2 passed in 0.02s"

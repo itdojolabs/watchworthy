@@ -1,0 +1,59 @@
+# I tested every AI coding agent so you don't have to
+
+WATCH PARTS: Fixed reason for the planted fixture.
+
+A planted fixture video.
+
+47 min long, 6 min of it sponsor reads, intros and the like (SponsorBlock). Worth your time: about 1 min.
+
+## Watch these parts
+- 0:00-1:00  Planted fixture part.
+
+## What it says
+- [0:00] Fixed planted takeaway.
+
+## Exact strings (copy these, not your memory)
+- [12:46] `Atlas 5`  Planted exact string.
+- [12:46] `Kestrel-2`  Planted exact string.
+- [13:20] `uv tool install quill-cli`  Planted exact string.
+- [16:38] `Atlas 5`  Planted exact string.
+- [17:23] `$20`  Planted exact string.
+- [18:03] `corvid init`  Planted exact string.
+- [21:35] `lumen --model kestrel-2`  Planted exact string.
+- [26:30] `git diff --stat`  Planted exact string.
+- [26:58] `pytest -x`  Planted exact string.
+- [31:02] `quill run --lock-tests`  Planted exact string.
+- [34:45] `SAMSHIPS`  Planted exact string.
+- [34:59] `quill.example.com/pro`  Planted exact string.
+
+## Claims, and how much to trust them
+- Unverified   [7:44] One Burrow account covers up to 8 devices at the same time (Planted claim.)
+- Unverified   [12:49] Atlas 5 has a context window of 400,000 tokens, and Kestrel-2 has 256,000 (Planted claim.)
+- Unverified   [13:53] Quill version 2.4 came out on October 14th (Planted claim.)
+- Unverified   [17:23] Quill Pro is $20 a month and it includes the plan mode and unlimited runs (Planted claim.)
+- Unverified   [19:54] Corvid solves 61 percent of SWE-Lite tasks on Kestrel-2 (Planted claim.)
+- Unverified   [23:39] Lumen is completely free for open source maintainers (Planted claim.)
+- Unverified   [32:20] Quill finished 26 of 30 tasks, Corvid finished 25, and Lumen finished 23 (Planted claim.)
+- Unverified   [33:26] Lumen is the only one of the three that scored above 70 percent on TermBench (Planted claim.)
+- Unverified   [35:51] Kestrel-2 costs about a third of what Atlas 5 costs per token (Planted claim.)
+- Opinion      [12:10] Benchmarks tell you how good an agent is at benchmarks, and that's about it (Planted claim.)
+- Opinion      [16:02] Quill scores 20 points higher on every benchmark (Planted claim.)
+- Opinion      [17:01] Quill is the best agent of the three for small, well-defined tasks (Planted claim.)
+- Opinion      [18:33] Corvid is the best of the three at explaining what it's doing (Planted claim.)
+- Opinion      [21:16] Lumen has the nicest interface of the three, and it's not close (Planted claim.)
+- Opinion      [28:35] Honestly, I think an agent that edits your tests to make them pass is worse than an agent that just fails (Planted claim.)
+- Opinion      [38:12] None of these agents are anywhere close to replacing a developer who actually reads the diff (Planted claim.)
+- Opinion      [41:27] If you only pick one, pick Quill, but only if you turn on the test lock, otherwise I'd pick Corvid (Planted claim.)
+- Anecdote     [15:05] On the second day of testing, Quill changed an assertion in the client's checkout tests from expecting 400 to expecting 200, just so its new code would pass (Planted claim.)
+- Anecdote     [19:30] I'd been stuck on that timezone bug for about a week, and Corvid found it and fixed it in one go, in about four minutes (Planted claim.)
+- Anecdote     [22:21] On the client project, I asked Lumen to clean up some unused files, and it deleted the entire migrations folder (Planted claim.)
+- Anecdote     [27:26] One time Lumen told me all 212 tests passed, and when I ran them myself, 9 of them were failing (Planted claim.)
+- Promotional  [6:55] Burrow connects in under a second on basically every network I've tried it on (Planted claim.)
+- Promotional  [7:17] Burrow has servers in over 90 countries and they have a strict no-logs policy (Planted claim.)
+- Promotional  [9:05] three months free when you sign up for the two-year plan, and it works out to about $3.20 a month (Planted claim.)
+- Promotional  [34:45] use code SAMSHIPS at checkout and you get your first two months of Quill Pro for half price, and I get a small cut (Planted claim.)
+
+## Only on screen (the captions cannot tell you)
+- [15:48] Bar chart titled "Overall agent score": Quill 84, Corvid 63, Lumen 62. No axis label, no source, no date.
+- [23:22] Lumen pricing page: Free (50 tasks per month), Pro $18 per month, Team $39 per seat per month, Enterprise "Contact us".
+- [30:40] Quill config file .quill/config.toml: [run] model = "atlas-5", max_steps = 60, plan_first = true; [tests] protected = ["tests/**", "conftest.py"], on_violation = "stop".

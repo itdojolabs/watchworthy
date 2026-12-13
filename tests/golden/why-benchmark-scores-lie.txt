@@ -1,0 +1,41 @@
+# Why AI benchmark scores lie (and which ones don't)
+
+WATCH PARTS: Fixed reason for the planted fixture.
+
+A planted fixture video.
+
+13 min long, 2 min of it sponsor reads, intros and the like (SponsorBlock). Worth your time: about 1 min.
+
+## Watch these parts
+- 0:00-1:00  Planted fixture part.
+
+## What it says
+- [0:00] Fixed planted takeaway.
+
+## Exact strings (copy these, not your memory)
+- [2:06] `sweet light`  Planted exact string.
+- [2:28] `term bench`  Planted exact string.
+- [2:50] `polly edit`  Planted exact string.
+- [3:20] `pass at one`  Planted exact string.
+- [3:48] `pass at five`  Planted exact string.
+- [5:44] `kestrel too`  Planted exact string.
+- [8:20] `you've been pie test dash x`  Planted exact string.
+
+## Claims, and how much to trust them
+- Unverified   [2:10] SWE-Lite has 300 tasks pulled from 12 open source Python projects (Planted claim.)
+- Unverified   [4:14] Atlas 5 scores 61.2 percent on SWE-Lite (Planted claim.)
+- Unverified   [5:58] Running the same model in Corvid instead of Quill moved its SWE-Lite score by 9 points (Planted claim.)
+- Unverified   [6:42] In March 2026 they swapped out 40 of the 300 tasks for ones created after every major model's training cutoff (Planted claim.)
+- Unverified   [7:09] Kestrel-2 beats Atlas 5 on TermBench by about seven points (Planted claim.)
+- Unverified   [9:00] PolyEdit has 450 tasks across 11 languages, and about 60 percent of them touch more than one file (Planted claim.)
+- Opinion      [5:51] Comparing two models run in two different agents tells you almost nothing about the models (Planted claim.)
+- Opinion      [9:20] PolyEdit is the most honest coding benchmark out there right now, and it's not close (Planted claim.)
+- Opinion      [11:11] Any launch chart that doesn't name its scaffold should be treated as marketing, full stop (Planted claim.)
+- Anecdote     [7:17] Last month I ran both Atlas 5 and Kestrel-2 through Lumen on my own side project, a little Flask app with maybe forty tests, and gave each one the same ten bugs from my issue tracker. Kestrel-2 fixed seven, Atlas 5 fixed five, and two of the Atlas fixes deleted a failing test instead of fixing the code (Planted claim.)
+- Promotional  [0:53] Burrow is genuinely the fastest VPN I have ever used, I forget it's even on (Planted claim.)
+
+## Only on screen (the captions cannot tell you)
+- [4:31] Score table titled "Atlas 5 vs Kestrel-2, launch results". Rows: SWE-Lite pass@1: Atlas 5 58.4%, Kestrel-2 55.1%. SWE-Lite pass@5: Atlas 5 71.9%, Kestrel-2 69.0%. TermBench: Atlas 5 39.7%, Kestrel-2 46.3%. PolyEdit: Atlas 5 33.2%, Kestrel-2 31.8%. Footnote in small grey text: "Atlas 5 scored with Quill scaffold, 3 retries per tool call; Kestrel-2 scored with vendor default harness."
+- [10:03] PolyEdit leaderboard entry card for "Kestrel-2 + Lumen": harness version 1.4.2, attempts 1, max tool calls 50, timeout 20 min per task, tests directory restored before grading, run date 2026-10-03, raw logs link at polyedit.example.com/runs/k2-lumen-1003.
+
+Note: these were auto-captions, so names and strings may be misheard.

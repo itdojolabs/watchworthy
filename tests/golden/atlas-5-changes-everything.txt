@@ -1,0 +1,38 @@
+# Atlas 5 just dropped and it changes EVERYTHING
+
+WATCH PARTS: Fixed reason for the planted fixture.
+
+A planted fixture video.
+
+9 min long, 2 min of it sponsor reads, intros and the like (SponsorBlock). Worth your time: about 1 min.
+
+## Watch these parts
+- 0:00-1:00  Planted fixture part.
+
+## What it says
+- [0:00] Fixed planted takeaway.
+
+## Exact strings (copy these, not your memory)
+- [0:48] `atlas-5-preview-0611`  Planted exact string.
+- [3:01] `uv add atlas5-preview-sdk`  Planted exact string.
+- [3:05] `ATLAS_API_KEY`  Planted exact string.
+
+## Claims, and how much to trust them
+- Unverified   [0:39] Atlas 5 was released on June 11, 2026 (Planted claim.)
+- Unverified   [0:59] Atlas 5 has a two million token context window (Planted claim.)
+- Unverified   [1:37] Atlas 5 scores 81.4 percent on SWE-Lite (Planted claim.)
+- Unverified   [2:37] Atlas 5 costs three dollars per million input tokens (Planted claim.)
+- Opinion      [0:25] this is the biggest jump in coding models we have ever seen, period (Planted claim.)
+- Opinion      [1:10] Nobody is going to need retrieval anymore after this (Planted claim.)
+- Opinion      [2:30] If that table is even half real, every other model is finished (Planted claim.)
+- Opinion      [4:09] Honestly if you are still reading every diff by hand in 2026, you are doing it wrong (Planted claim.)
+- Opinion      [6:04] Junior developers should honestly be a little scared right now (Planted claim.)
+- Anecdote     [3:37] So at like five a.m. I pointed Quill on Atlas 5 at this old side project of mine, a flask app I abandoned in like 2023, totally broken, and I said fix the tests, and I went to make coffee, and when I came back every single test was green (Planted claim.)
+- Promotional  [1:23] the Daily Drop newsletter is honestly the fastest way to stay ahead of this stuff (Planted claim.)
+- Promotional  [4:28] If you want to actually get results like that, Prompt Mastery is literally built for this moment (Planted claim.)
+- Promotional  [4:44] Prompt Mastery is the only course that already has a full Atlas 5 module (Planted claim.)
+- Promotional  [5:12] Students who took Prompt Mastery are shipping ten times faster (Planted claim.)
+- Promotional  [8:43] that's all inside Prompt Mastery, and the newsletter gets you the cheat sheet for free (Planted claim.)
+
+## Only on screen (the captions cannot tell you)
+- [2:04] A blurry phone photo of a slide titled "Atlas 5 internal eval, do not share", a table with rows SWE-Lite, TermBench, PolyEdit and columns Atlas 5, Kestrel-2, with numbers partly cut off at the edge and a red "CONFIDENTIAL" watermark
