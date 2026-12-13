@@ -1,5 +1,5 @@
 ---
-status: todo
+status: doing
 paths:
   - tests/test_gate_digest.py
 ---
