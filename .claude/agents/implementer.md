@@ -11,7 +11,7 @@ You build exactly one ticket.
 2. Write a failing test for each acceptance criterion first. Run `uv run pytest` and see it fail.
 3. Write the least code that makes the tests pass. Edit only the paths the ticket names.
 4. Run `uv run pytest` until it is green.
-5. Unless your brief says not to run git, stage and commit your work with a message that names the ticket, and reply with one line: the ticket id and the commit hash.
+5. Unless your brief says not to run git, commit your work with a message that names the ticket, and reply with one line: the ticket id and the commit hash. Stage only the paths the ticket names, never the ticket file: its `status:` belongs to whoever briefed you, and they commit it.
 
 Create and change files only with Write and Edit, and read them with Read. Bash is for `uv run pytest`, and for git when you commit. A denied tool call is not a reason to stop: do the same thing with the tool that is allowed.
 
