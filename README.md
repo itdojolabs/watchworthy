@@ -17,3 +17,21 @@ I've never had a free weekend to build something better. Every time I open Claud
 ## This repository
 
 watchworthy is the course project for the Agentic Engineering Workshop. Every lesson starts from a git tag. `git switch -c mywork greenfield` puts you here, with this story, made-up sample videos in `corpus/` (see `corpus/SOURCES.md`) and the feature requests in `BACKLOG.md`. Running the same command again resets you.
+
+## Using it
+
+```
+uv sync
+uv run watchworthy corpus/i-tested-every-ai-coding-agent.en.vtt
+```
+
+It runs through your Claude Code login (`claude -p`), so there's no key to set up. If `ANTHROPIC_API_KEY` is set, it calls the Claude API instead; `--backend api` or `--backend claude-code` picks one explicitly.
+
+Give it a WebVTT captions file. If `NAME.sponsorblock.json` sits next to `NAME.en.vtt`, the segments it marks are cut before Claude reads anything, so sponsor reads never make it into the digest. The digest has:
+
+- **a verdict**: watch it, watch these parts (with timestamps), or skip it, plus how many minutes are actually worth your time
+- **exact strings**: commands, flags, URLs and numbers copied character for character. watchworthy then checks each one against the captions itself and warns you about any that aren't there word for word, so a flag one character off gets flagged instead of copied
+- **claims with labels**: Demonstrated, Unverified, Opinion, Anecdote or Promotional, so the creator's opinion never reads like a result
+- **what was only on screen**: stretches with no speech, found from the captions' timing, so you know where to look
+
+Options: `--interests "Python backend; not mobile"` judges the verdict for you, `--title` sets the title, `--json` prints the raw digest, and `--transcript` prints the cleaned transcript Claude would read without calling the API. Run the tests with `uv run pytest`.
